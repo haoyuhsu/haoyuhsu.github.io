@@ -10,7 +10,7 @@
   <link rel="apple-touch-icon" href="images/favicon/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500;600;700&family=Poppins:wght@300;400;500;600;700&family=Lora:ital,wght@1,400&display=swap" rel="stylesheet">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -228,7 +228,7 @@
       transition: transform 220ms cubic-bezier(0.4, 0, 0.2, 1);
       z-index: 0;
     }
-    .pub-toggle[data-active="selected"] .pub-toggle-thumb {
+    .pub-toggle[data-active="date"] .pub-toggle-thumb {
       transform: translateX(100%);
     }
     .pub-toggle-btn {
@@ -335,11 +335,23 @@
       object-fit: cover;
     }
 
+    /* For diagram teasers that must not be cropped: letterbox on white */
+    .pub-media.pub-media-contain {
+      background: #fff;
+      border: 1px solid var(--border);
+    }
+    .pub-media.pub-media-contain img,
+    .pub-media.pub-media-contain video { object-fit: contain; }
+
+    /* For 4:3 teasers whose labels sit near the top and bottom edges */
+    .pub-media.pub-media-4x3 img,
+    .pub-media.pub-media-4x3 video { aspect-ratio: 4 / 3; }
+
     .pub-badges {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 9px;
+      margin-bottom: 5px;
     }
     .badge {
       display: inline-block;
@@ -349,7 +361,18 @@
       border-radius: 999px;
       letter-spacing: 0.02em;
     }
-    .badge-venue { background: var(--accent); color: #fff; }
+    /* Venue: serif italic text, no pill */
+    .badge-venue {
+      font-family: 'Lora', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 14px;
+      line-height: 1.2;
+      letter-spacing: 0;
+      padding: 0;
+      border-radius: 0;
+      color: var(--accent-dark);
+    }
     .badge-rank { background: #F3E7E0; color: #8A4B34; }
     .badge-star { background: #F0EEE9; color: #57534E; }
 
@@ -402,6 +425,9 @@
       gap: 6px 4px;
     }
     .pub-links .sep { color: var(--border); }
+    /* Link not available yet: add an href and drop this class once it is */
+    .pub-links .is-pending { color: var(--text-secondary); opacity: 0.6; cursor: default; }
+    .pub-links .is-pending:hover { opacity: 0.6; }
     .pub-links img { vertical-align: middle; }
 
     @media (max-width: 620px) {
@@ -597,6 +623,10 @@
         <p class="section-label" id="news-label">News</p>
         <div class="list-plain">
           <div class="list-item">
+            <span class="list-date">Nov 2026</span>
+            <p class="list-text">Our new paper on latent diffusion within a single DiT <strong>UNIFIED</strong> is released!</p>
+          </div>
+          <div class="list-item">
             <span class="list-date">Oct 2026</span>
             <p class="list-text">Our new paper on multimodal LLMs for joint human-text-object recovery from wearable sensors <strong>IMU4D</strong> is released!</p>
           </div>
@@ -626,9 +656,9 @@
       <section class="section fade-in" aria-labelledby="pubs-label">
         <div class="section-header">
           <p class="section-label" id="pubs-label">Publications</p>
-          <div id="pubToggle" class="pub-toggle" role="group" aria-label="Publication view" data-active="date">
-            <button class="pub-toggle-btn is-active" type="button" data-mode="date" aria-pressed="true">Show by date</button>
-            <button class="pub-toggle-btn" type="button" data-mode="selected" aria-pressed="false">Show selected</button>
+          <div id="pubToggle" class="pub-toggle" role="group" aria-label="Publication view" data-active="selected">
+            <button class="pub-toggle-btn is-active" type="button" data-mode="selected" aria-pressed="true">Show selected</button>
+            <button class="pub-toggle-btn" type="button" data-mode="date" aria-pressed="false">Show by date</button>
             <span class="pub-toggle-thumb" aria-hidden="true"></span>
           </div>
         </div>
@@ -637,11 +667,40 @@
         </p>
         <div class="pub-list">
 
+          <!-- UNIFIED -->
+          <div class="pub-card pub-selected">
+            <div class="pub-media pub-media-contain">
+              <video autoplay muted loop playsinline poster="images/teaser/arxiv26_unified/unified_thumb.jpg" aria-label="Animation: the encoder, generator and decoder of latent diffusion merge into a single UNIFIED network, followed by generated images with gFID 2.08 on ImageNet 256×256 and GenEval 0.87 on text-to-image at 512×512.">
+                <source src="images/teaser/arxiv26_unified/unified_thumb.mp4" type="video/mp4">
+              </video>
+            </div>
+            <div class="pub-body">
+              <div class="pub-badges">
+                <span class="badge badge-venue">Preprint 2026</span>
+              </div>
+              <p class="pub-title">
+                <a href="https://haoyuhsu.github.io/Unified-LDM/" target="_blank" rel="noopener noreferrer">Single-Transformer Latent Diffusion</a>
+              </p>
+              <p class="pub-authors">
+                <a class="me" href="https://haoyuhsu.github.io/" target="_blank" rel="noopener noreferrer">Hao-Yu Hsu</a>,
+                <a href="https://shenlong.web.illinois.edu/" target="_blank" rel="noopener noreferrer">Shenlong Wang</a>,
+                <a href="https://www.alexander-schwing.de/" target="_blank" rel="noopener noreferrer">Alex Schwing</a>
+              </p>
+              <p class="pub-desc">We encode, generate, and decode images with one fully shared diffusion transformer, trained in a single stage.</p>
+              <div class="pub-links">
+                <a href="https://arxiv.org/abs/2611.29064" target="_blank" rel="noopener noreferrer">arXiv</a> <span class="sep">/</span>
+                <a href="https://haoyuhsu.github.io/Unified-LDM/" target="_blank" rel="noopener noreferrer">website</a> <span class="sep">/</span>
+                <a href="https://github.com/haoyuhsu/Unified-LDM" target="_blank" rel="noopener noreferrer">code</a> <span class="sep">/</span>
+                <a href="https://github.com/haoyuhsu/Unified-LDM" target="_blank" rel="noopener noreferrer"><img src="https://img.shields.io/github/stars/haoyuhsu/Unified-LDM?style=social" alt="GitHub stars"></a>
+              </div>
+            </div>
+          </div>
+
           <!-- IMU4D -->
           <div class="pub-card pub-selected">
-            <div class="pub-media">
-              <video autoplay muted loop playsinline poster="images/teaser/arxiv25_imu4d/recovery.jpg">
-                <source src="images/teaser/arxiv25_imu4d/recovery_small.mp4" type="video/mp4">
+            <div class="pub-media pub-media-4x3">
+              <video autoplay muted loop playsinline poster="images/teaser/arxiv25_imu4d/web_loop.jpg">
+                <source src="images/teaser/arxiv25_imu4d/web_loop_small.mp4" type="video/mp4">
               </video>
             </div>
             <div class="pub-body">
@@ -907,7 +966,8 @@
       }
 
       btns.forEach(b => b.addEventListener('click', () => apply(b.dataset.mode)));
-      apply('date');
+      // Default view on page load: 'selected' or 'date'
+      apply('selected');
     })();
 
     const observer = new IntersectionObserver(
